@@ -1,0 +1,46 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# PocketBase files (keep for deployment)
+pocketbase.zip
+setup-pocketbase.js
+
+# PocketBase development files (ignore)
+pb_data/logs/
+pb_data/backups/
+
+# Keep these for deployment:
+# pocketbase.exe - needed for Railway
+# pb_data/ - needed for database
+# pb_migrations/ - needed for schema
+
+# Claude files
+.claude/
+
+# Temporary files
+nul
+CHANGELOG.md
+LICENSE.md
+.env

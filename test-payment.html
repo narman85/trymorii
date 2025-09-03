@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Payment Intent</title>
+</head>
+<body>
+    <h1>Test Payment Intent Creation</h1>
+    <button onclick="testPayment()">Test Payment</button>
+    <pre id="result"></pre>
+
+    <script>
+        async function testPayment() {
+            const result = document.getElementById('result');
+            result.textContent = 'Testing...';
+            
+            try {
+                const response = await fetch('https://trymorii.eu/api/create-payment-intent', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        items: [{
+                            name: 'Test Product',
+                            price: 1000,
+                            quantity: 1
+                        }],
+                        orderId: 'test-123',
+                        customerEmail: 'test@example.com',
+                        shippingAddress: {
+                            firstName: 'Test',
+                            lastName: 'User'
+                        }
+                    })
+                });
+                
+                const data = await response.json();
+                result.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                result.textContent = 'Error: ' + error.message;
+            }
+        }
+    </script>
+</body>
+</html>
